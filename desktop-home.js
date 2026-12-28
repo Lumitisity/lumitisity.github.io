@@ -28,9 +28,54 @@
   const startMenu = document.getElementById("startMenu");
   const startButton = document.getElementById("startButton");
   const clock = document.getElementById("desktopClock");
+  const themeToggle = document.getElementById("themeToggle");
+  const THEME_STORAGE_KEY = "lumitisity-theme";
   const status = document.getElementById("desktopStatus");
   const windows = new Map();
   let zIndex = 20;
+  let currentTheme = "light";
+
+  function syncFrameTheme(frame) {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      doc.documentElement.dataset.theme = currentTheme;
+      let themeLink = doc.querySelector("link[data-lumitisity-dark-mode]");
+      if (!themeLink) {
+        themeLink = doc.createElement("link");
+        themeLink.rel = "stylesheet";
+        themeLink.href = "dark-mode.css?v=1";
+        themeLink.dataset.lumitisityDarkMode = "true";
+        (doc.head || doc.documentElement).append(themeLink);
+      }
+    } catch (error) {
+      // A page that cannot be styled from its parent still opens normally.
+    }
+  }
+
+  function setTheme(theme, save = true) {
+    currentTheme = theme === "dark" ? "dark" : "light";
+    const isDark = currentTheme === "dark";
+    document.documentElement.dataset.theme = currentTheme;
+    if (themeToggle) {
+      const icon = themeToggle.querySelector(".theme-toggle-icon");
+      const label = themeToggle.querySelector(".theme-toggle-label");
+      if (icon) icon.textContent = isDark ? "☀" : "☾";
+      if (label) label.textContent = isDark ? "Light mode" : "Dark mode";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+    }
+    const themeMeta = document.getElementById("themeColorMeta");
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#211a2c" : "#e8def6");
+    windows.forEach(state => {
+      const frame = state.node.querySelector(".window-frame");
+      if (frame) syncFrameTheme(frame);
+    });
+    if (save) {
+      try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (error) {}
+    }
+  }
 
   function makeButton(className, label, symbol) {
     const button = document.createElement("button");
@@ -207,7 +252,7 @@
     frame.title = app.name;
     frame.loading = "eager";
     frame.setAttribute("allow", "fullscreen; autoplay");
-    frame.addEventListener("load", () => { status.textContent = app.name + " is open"; });
+    frame.addEventListener("load", () => { syncFrameTheme(frame); status.textContent = app.name + " is open"; });
 
     const footer = document.createElement("div");
     footer.className = "window-statusbar";
@@ -306,6 +351,16 @@
         state.node.style.height = (windowLayer.clientHeight * .84) + "px";
       }
     });
+  });
+
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light"; } catch (error) {}
+  setTheme(savedTheme, false);
+  themeToggle.addEventListener("click", () => {
+    setTheme(currentTheme === "dark" ? "light" : "dark", true);
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === THEME_STORAGE_KEY && event.newValue) setTheme(event.newValue, false);
   });
 
   window.setTimeout(() => openApp(APPS[0]), 220);

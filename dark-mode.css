@@ -1,0 +1,42 @@
+/* Lumitisity dark appearance for pages opened in desktop windows */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --lav-bg:#1b1625;--lav-bg-deep:#282034;--lav-window:#2b2338;
+  --lav-window-soft:#342a43;--lav-panel:#392d49;--lav-ink:#eee8f7;
+  --lav-muted:#b8abc9;--lav-accent:#c5a6ed;--lav-accent-dark:#d8bdf7;
+  --lav-line:#584968;--lav-line-strong:#75618c;
+  --lav-shadow:0 16px 42px rgba(0,0,0,.32);
+}
+html[data-theme="dark"] body {
+  color:#eee8f7 !important;
+  background:radial-gradient(ellipse at 12% 0%,rgba(124,96,157,.16) 0,transparent 40%),
+             radial-gradient(ellipse at 92% 12%,rgba(113,82,147,.16) 0,transparent 38%),
+             #1b1625 !important;
+  background-attachment:fixed !important;
+}
+html[data-theme="dark"] a,html[data-theme="dark"] tw-link,html[data-theme="dark"] .enchantment-link { color:#d5baf3 !important; }
+html[data-theme="dark"] :is(h1,h2,h3,h4,h5,h6,p,li,td,th,label,small,strong,blockquote,figcaption,.intro,.muted,.description,.category,.section-heading,.nav,footer) { color:#eee8f7 !important; }
+html[data-theme="dark"] :is(input,select,textarea) { color:#eee8f7 !important;background-color:#30263e !important;border-color:#665476 !important; }
+html[data-theme="dark"] :is(button,.button,input[type="button"],input[type="submit"]) { color:#f2eafb !important;background-color:#514064 !important;border-color:#75618c !important; }
+html[data-theme="dark"] :is(.panel,.card,.window,.container,.content,.notice,#main_div,#adventuronGameDiv,#options_div,.gallery_item,#ui-bar,tw-story,tw-dialog) {
+  color:#eee8f7 !important;background-color:rgba(43,35,56,.97) !important;
+  border-color:#584968 !important;box-shadow:0 12px 34px rgba(0,0,0,.24) !important;
+}
+html[data-theme="dark"] body:has(.hero) .shell { color:#eee8f7 !important;background:rgba(37,29,49,.92) !important;border-color:#584968 !important; }
+html[data-theme="dark"] body:has(.hero) header { background:linear-gradient(180deg,#352b45,#2b2338) !important;border-color:#584968 !important; }
+html[data-theme="dark"] body:has(.hero) .brand,html[data-theme="dark"] body:has(.hero) h1,html[data-theme="dark"] body:has(.hero) .card h3 { color:#f0e8fa !important; }
+html[data-theme="dark"] body:has(.hero) .card { color:#eee8f7 !important;background:#30263e !important;border-color:#59496a !important;box-shadow:0 5px 16px rgba(0,0,0,.2) !important; }
+html[data-theme="dark"] body:has(.hero) .card:hover { border-color:#a88acb !important; }
+html[data-theme="dark"] body:has(.hero) .arrow { color:#e0c9f7 !important;border-color:#655476 !important; }
+html[data-theme="dark"] body:has(.notice) .panel { background:#2b2338 !important;color:#eee8f7 !important;border-color:#584968 !important; }
+html[data-theme="dark"] body:has(.notice) .notice { background:#392d49 !important;border-color:#625173 !important; }
+html[data-theme="dark"] body:has(.notice) .brand,html[data-theme="dark"] body:has(.notice) h1 { color:#f0e8fa !important; }
+html[data-theme="dark"] tw-story { color:#eee8f7 !important;background:#2b2338 !important;border-color:#584968 !important; }
+html[data-theme="dark"] tw-story::before { color:#d5c5e7 !important;background:linear-gradient(180deg,#3b304a,#30263e) !important;border-color:#584968 !important; }
+html[data-theme="dark"] tw-passage,html[data-theme="dark"] tw-sidebar,html[data-theme="dark"] tw-expression,html[data-theme="dark"] tw-hook,html[data-theme="dark"] tw-column,html[data-theme="dark"] tw-align { color:#eee8f7 !important; }
+html[data-theme="dark"] tw-sidebar { border-color:#584968 !important; }
+html[data-theme="dark"] tw-dialog { color:#eee8f7 !important;background:#30263e !important;border-color:#655476 !important; }
+html[data-theme="dark"] body:has(#gameCanvas) .container { background:rgba(43,35,56,.96) !important;border-color:#584968 !important; }
+html[data-theme="dark"] body:has(#gameCanvas) h1,html[data-theme="dark"] body:has(#gameCanvas) #scoreboard,html[data-theme="dark"] body:has(#gameCanvas) .controls { color:#eee8f7 !important; }
+html[data-theme="dark"] #gameCanvas { border-color:#584968 !important; }
+html[data-theme="dark"] body:has(.gallery_grid) header,html[data-theme="dark"] body:has(.gallery_grid) nav { color:#eee8f7 !important;background:linear-gradient(180deg,#3b304a,#30263e) !important;border-color:#584968 !important; }

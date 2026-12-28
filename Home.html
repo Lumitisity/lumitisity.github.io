@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e8def6">
+  <meta name="theme-color" content="#e8def6" id="themeColorMeta">
   <title>Lumitisity Desktop</title>
   <link rel="icon" type="image/png" href="Icon.png">
-  <link rel="stylesheet" href="lavender-computer.css?v=3">
-  <link rel="stylesheet" href="desktop-home.css?v=1">
-  <script src="desktop-home.js?v=1" defer></script>
+  <link rel="stylesheet" href="lavender-computer.css?v=4">
+  <link rel="stylesheet" href="desktop-home.css?v=2">
+  <script src="desktop-home.js?v=2" defer></script>
 </head>
 <body class="desktop-body">
   <main class="desktop" id="desktop">
@@ -23,7 +23,7 @@
 
     <header class="system-bar">
       <div class="system-brand"><span class="brand-mark">✿</span><span>Lumitisity</span><span class="system-divider">/</span><span class="system-edition">Lavender Desktop</span></div>
-      <div class="system-right"><span class="system-status"><i></i> Your little world is ready</span><time id="desktopClock">Loading time…</time></div>
+      <div class="system-right"><span class="system-status"><i></i> Your little world is ready</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button><time id="desktopClock">Loading time…</time></div>
     </header>
 
     <section class="workspace" aria-label="Computer desktop">
