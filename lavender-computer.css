@@ -1,0 +1,219 @@
+/* Lumitisity — Lavender Computer theme (v2)
+   Shared stylesheet for every page in the site. */
+:root {
+  color-scheme: light;
+  --lav-bg: #eee9f8;
+  --lav-bg-deep: #e4dcf2;
+  --lav-window: #fbf9ff;
+  --lav-window-soft: #f4effb;
+  --lav-panel: #ebe3f6;
+  --lav-ink: #302642;
+  --lav-muted: #756b86;
+  --lav-accent: #9275c7;
+  --lav-accent-dark: #654b98;
+  --lav-line: #cfc2e5;
+  --lav-line-strong: #b8a6d8;
+  --lav-shadow: 0 16px 42px rgba(65, 48, 98, .14);
+  --lav-radius: 18px;
+}
+
+html {
+  min-height: 100%;
+  background: var(--lav-bg) !important;
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--lav-ink) !important;
+  background: radial-gradient(ellipse at 12% 0%, #fff 0, transparent 40%),
+              radial-gradient(ellipse at 92% 12%, #d8c9ef 0, transparent 38%),
+              var(--lav-bg) !important;
+  background-attachment: fixed !important;
+}
+
+::selection { background: #cbb9e9 !important; color: #302642 !important; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #e7e0f2; }
+::-webkit-scrollbar-thumb { background: #b6a4d5; border: 3px solid #e7e0f2; border-radius: 20px; }
+:focus-visible { outline: 3px solid #a58bd2 !important; outline-offset: 3px; }
+
+a { color: var(--lav-accent-dark); }
+a:hover { color: #8063b6; }
+
+button, input, select, textarea, .button, input[type="button"], input[type="submit"] {
+  accent-color: var(--lav-accent);
+  border-color: var(--lav-line) !important;
+  border-radius: 9px;
+}
+button, .button, input[type="button"], input[type="submit"] {
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+input, select, textarea {
+  color: var(--lav-ink) !important;
+  background-color: var(--lav-window) !important;
+}
+
+/* Shared surfaces on ordinary pages and small utilities. */
+.panel, .card, .window, .gallery_item, #main_div, #adventuronGameDiv,
+.container, .content, .notice, #options_div {
+  border-color: var(--lav-line) !important;
+}
+.panel, .window, .gallery_item, #main_div, #adventuronGameDiv {
+  background-color: rgba(251, 249, 255, .94) !important;
+  box-shadow: var(--lav-shadow);
+}
+
+/* Home page and entry screen. */
+body:has(.hero) .shell {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 34px 24px;
+  color: var(--lav-ink) !important;
+  background: rgba(251, 249, 255, .82) !important;
+  border: 1px solid var(--lav-line);
+  border-radius: 20px;
+  box-shadow: var(--lav-shadow);
+  overflow: hidden;
+}
+body:has(.hero) header {
+  position: relative;
+  margin: 0 -34px;
+  padding: 17px 34px !important;
+  background: linear-gradient(180deg, #fdfbff, #e9e1f5) !important;
+  border-bottom: 1px solid var(--lav-line) !important;
+}
+body:has(.hero) header::after {
+  content: "●  ●  ●";
+  margin-left: 16px;
+  color: #ad9bca;
+  letter-spacing: 5px;
+  font-size: 10px;
+  order: 3;
+}
+body:has(.hero) .brand { color: #493963 !important; }
+body:has(.hero) .nav, body:has(.hero) .intro,
+body:has(.hero) .section-heading span, body:has(.hero) footer { color: var(--lav-muted) !important; }
+body:has(.hero) .hero { padding-top: 70px; }
+body:has(.hero) h1 { color: #45345f !important; }
+body:has(.hero) h1 em, body:has(.hero) .eyebrow,
+body:has(.hero) .category, body:has(.hero) .hero-star { color: var(--lav-accent-dark) !important; }
+body:has(.hero) .card {
+  color: var(--lav-ink) !important;
+  background: #fffaff !important;
+  border: 1px solid #d6c9eb !important;
+  box-shadow: 0 5px 16px rgba(72, 53, 111, .07);
+}
+body:has(.hero) .card:hover { border-color: #a991d2 !important; box-shadow: 0 13px 28px rgba(72, 53, 111, .14); }
+body:has(.hero) .card h3 { color: #403052 !important; }
+body:has(.hero) .arrow { border-color: #d6c9eb !important; color: var(--lav-accent-dark) !important; }
+body:has(.hero) .card:hover .arrow { background: var(--lav-accent) !important; color: white !important; }
+body:has(.hero) footer { border-color: var(--lav-line) !important; }
+
+body:has(.notice) .shell { color: var(--lav-ink) !important; }
+body:has(.notice) .panel {
+  background: rgba(251, 249, 255, .96) !important;
+  color: var(--lav-ink) !important;
+  border: 1px solid var(--lav-line) !important;
+  box-shadow: var(--lav-shadow) !important;
+}
+body:has(.notice) .brand, body:has(.notice) h1 { color: #45345f !important; }
+body:has(.notice) .intro, body:has(.notice) .notice p,
+body:has(.notice) .thanks, body:has(.notice) footer { color: var(--lav-muted) !important; }
+body:has(.notice) .notice { background: #f1ecfa !important; border-color: var(--lav-line) !important; }
+body:has(.notice) .primary { background: var(--lav-accent) !important; border-color: var(--lav-accent) !important; color: white !important; }
+body:has(.notice) .secondary { background: #fffaff !important; color: var(--lav-accent-dark) !important; border-color: var(--lav-line) !important; }
+
+/* Twine stories: give the passage a clear lavender app-window frame. */
+body:has(tw-story) { background-color: var(--lav-bg) !important; }
+tw-story {
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(900px, calc(100% - 40px)) !important;
+  min-height: 44vh;
+  margin: clamp(22px, 5vh, 58px) auto !important;
+  padding: clamp(22px, 4vw, 46px) !important;
+  color: var(--lav-ink) !important;
+  background: var(--lav-window) !important;
+  border: 1px solid var(--lav-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--lav-shadow) !important;
+  line-height: 1.65;
+}
+tw-story::before {
+  content: "●  ●  ●     LUMITISITY";
+  display: block;
+  margin: calc(clamp(22px, 4vw, 46px) * -1) calc(clamp(22px, 4vw, 46px) * -1) 28px;
+  padding: 13px 20px;
+  color: #786b91 !important;
+  background: linear-gradient(180deg, #fdfbff, #e9e1f5) !important;
+  border-bottom: 1px solid var(--lav-line) !important;
+  border-radius: 20px 20px 0 0;
+  font: 600 10px/1.2 system-ui, sans-serif !important;
+  letter-spacing: 2px;
+}
+tw-passage, tw-sidebar, tw-expression, tw-hook, tw-column, tw-align {
+  color: var(--lav-ink) !important;
+}
+tw-link, tw-link.visited, .enchantment-link, a.link {
+  color: var(--lav-accent-dark) !important;
+  text-decoration-color: #bba8dd !important;
+}
+tw-link:hover, .enchantment-link:hover, a.link:hover { color: #8b6bc0 !important; }
+tw-sidebar { border-color: var(--lav-line) !important; }
+tw-dialog, tw-backdrop + tw-dialog {
+  color: var(--lav-ink) !important;
+  background: var(--lav-window) !important;
+  border: 1px solid var(--lav-line) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--lav-shadow) !important;
+}
+tw-dialog button, tw-enchantment { border-color: var(--lav-line) !important; }
+
+/* PDF-like story pages: retain their white paper pages inside a lavender desktop. */
+body:has(#page-container) { background-color: var(--lav-bg) !important; }
+#page-container { background: transparent !important; }
+.pf {
+  border: 1px solid #ded5eb !important;
+  border-radius: 3px;
+  box-shadow: 0 7px 22px rgba(65, 48, 98, .16) !important;
+}
+
+/* Games and interactive tools: lavender surroundings, original play areas preserved. */
+body:has(#gameCanvas) .container {
+  max-width: 940px;
+  margin: 28px auto;
+  padding: 28px;
+  background: rgba(251, 249, 255, .88) !important;
+  border: 1px solid var(--lav-line);
+  border-radius: 18px;
+  box-shadow: var(--lav-shadow);
+}
+body:has(#gameCanvas) h1 { color: #574275 !important; }
+body:has(#gameCanvas) #scoreboard { color: var(--lav-accent-dark) !important; }
+body:has(#gameCanvas) .controls { color: var(--lav-muted) !important; }
+#gameCanvas { border: 1px solid var(--lav-line); box-shadow: 0 8px 24px rgba(65, 48, 98, .18) !important; }
+body:has(#main_div) #main_div { max-width: 900px; margin: 36px auto; padding: 28px; border-radius: 18px; }
+body:has(#adventuronGameDiv) #adventuronGameDiv { padding: 18px; border-radius: 18px; }
+
+/* GIF collection and other gallery-style pages. */
+body:has(.gallery_grid) header, body:has(.gallery_grid) nav {
+  color: var(--lav-ink) !important;
+  background: linear-gradient(180deg, #fdfbff, #e9e1f5) !important;
+  border-color: var(--lav-line) !important;
+}
+.gallery_item { border: 1px solid var(--lav-line) !important; border-radius: 12px; overflow: hidden; }
+
+@media (max-width: 700px) {
+  body:has(.hero) .shell { margin: 10px; padding: 0 18px 20px; border-radius: 14px; }
+  body:has(.hero) header { margin: 0 -18px; padding: 15px 18px !important; }
+  tw-story { width: calc(100% - 20px) !important; margin: 10px auto !important; padding: 18px !important; border-radius: 14px !important; }
+  tw-story::before { margin: -18px -18px 22px; border-radius: 14px 14px 0 0; }
+  body:has(#gameCanvas) .container { margin: 10px; padding: 16px; }
+  #gameCanvas { max-width: 100%; height: auto; }
+  body:has(#main_div) #main_div { margin: 12px; padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
